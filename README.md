@@ -47,6 +47,11 @@ Other targets — `make` on its own lists them all:
   with a `permalink:` (e.g. `balaena_bay.html` → `/balaena_bay/`) are served at
   that path, not at the filename.
 
+## Syncing Kitty between phone and laptop
+
+`tailscale up`, then `node kitty/server/kitty-sync.js`. Details are in
+[kitty/server/README.md](kitty/server/README.md).
+
 ## Basic Setup
 
 1. Fork this [repo](https://github.com/utunga/goodbright/fork)
