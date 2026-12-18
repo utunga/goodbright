@@ -7,6 +7,41 @@ The server runs on the laptop, keeps a merged copy of your lists in
 
 Needs Node 18 or newer. There's nothing to install.
 
+## Quick start (already set up and paired)
+
+```sh
+tailscale up                        # 1. start the VPN on the laptop
+node kitty/server/kitty-sync.js     # 2. start the sync server (from the goodbright repo)
+```
+
+3. On the phone, open the Tailscale app and switch it on, then open Kitty. It
+   syncs by itself; the pairing code the server prints is only for new devices.
+
+To stop: Ctrl-C the server, then `tailscale down`.
+
+If it isn't syncing:
+
+- `tailscale status` should list the phone without "offline". If it says
+  offline, Tailscale is off on the phone.
+- `tailscale serve status` should show `/ proxy http://127.0.0.1:8787`, and
+  the address to use. (While Tailscale is stopped it can say "No serve config"
+  even though the config is still saved, so run `tailscale up` first.) If it's
+  really missing, run `tailscale serve --bg 8787` again.
+- If Kitty on the phone says "Can't reach the laptop":
+  1. Open that address in the phone's browser, **the same browser Kitty is
+     in**, and wait for "Kitty sync server … is running". It can be slow the
+     first time.
+  2. Close Kitty and reopen it. (It only retries every 30 seconds, and only
+     while it's on screen, so it can be showing an old error.)
+  3. If the browser asks to allow local network access for goodbright.nz,
+     allow it.
+- Don't unpair or re-pair to fix a connection error. Kitty says "Pair again"
+  if that's really what's needed.
+- `EADDRINUSE` when starting the server means one is already running. Use
+  that one, or find it with `lsof -nP -iTCP:8787 -sTCP:LISTEN` and stop it.
+
+First time on this laptop or phone? Do the one-time setup and pairing below.
+
 ## Why Tailscale
 
 Kitty is served from `https://goodbright.nz`, and an https page may only talk

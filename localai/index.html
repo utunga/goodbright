@@ -1,38 +1,40 @@
 ---
-# Landing page for the QR code on the last slide of the talk
-# "Local Models, Sovereign AI & Agentic Governance" (AI Engineering Meetup, Wellington).
+# Landing page for the QR codes in the local AI talks. Lists every talk, newest first, plus the
+# Local AI Aotearoa website and Discord.
 # Self-contained on purpose: no site layout, no web fonts, no external JS, so it loads fast on a phone.
 #
 # ---- things to fill in ----
-# talk_date:      shown under the heading. Leave the brackets until it's confirmed.
-# slides_url:     drop the PDF at localai/slides.pdf and this already points at it.
-# slides_ready:   set to true once the PDF is actually there (hides the "going up shortly" note).
-# signup_action:  Google Form "formResponse" URL ("Sovereign and Local AI : Wellington Working Group").
-#                 Responses land in that form / its linked Sheet.
-#                 Leave blank and the sign-up falls back to emailing Miles.
-# signup_*_field: the form's entry IDs (from the form's page source). If you edit the
-#                 questions in Google Forms these may change, so re-check them.
-talk_date: "5 November 2026"
-slides_url: /localai/slides.pdf
-talk_url: /localai/2026-11-05-talk/
-slides_ready: true
-signup_action: "https://docs.google.com/forms/d/e/1FAIpQLSc86alODjTzzelHl4GuP8wxCt4xMnX-aClxu9Ft0Zj9Yz6E1g/formResponse"
-signup_name_field: entry.1645737664
-signup_email_field: entry.1812899896
-signup_comments_field: entry.930254724
+# talks:          one entry per talk, newest first. pdf = the slides as a PDF, web = the interactive
+#                 version (a folder copied from the talk app's `npm run build:web`).
+#                 The 5 Nov slides QR pointed here, so its PDF stays at /localai/slides.pdf.
+# discord_url:    the Local AI Aotearoa invite. Check it's set to never expire.
+# community_url:  the Local AI Aotearoa website.
+talks:
+  - title: "AI on our terms"
+    where: "Local AI Aotearoa · online, with Maria DaRocha"
+    date: "17 December 2026"
+    pdf: /localai/2026-12-17-talk/slides.pdf
+    web: /localai/2026-12-17-talk/
+  - title: "Local Models, Sovereign AI & Agentic Governance"
+    where: "AI Engineering Meetup, Wellington"
+    date: "5 November 2026"
+    pdf: /localai/slides.pdf
+    web: /localai/2026-11-05-talk/
+discord_url: "https://discord.gg/jwv2WaXgS"
+community_url: "https://local-ai.community"
 ---
 <!DOCTYPE html>
 <html lang="en-NZ">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Local AI talk · Miles Thompson</title>
-<meta name="description" content="Slides and next steps from Miles Thompson's talk on local models, sovereign AI and agentic governance.">
+<title>Local AI talks · Miles Thompson</title>
+<meta name="description" content="Slides from Miles Thompson's talks on local and sovereign AI, and how to join Local AI Aotearoa.">
 <meta name="author" content="Miles Thompson">
 <meta name="theme-color" content="#1a222c">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Local AI talk · Miles Thompson">
-<meta property="og:description" content="Slides and next steps from Miles Thompson's talk on local models, sovereign AI and agentic governance.">
+<meta property="og:title" content="Local AI talks · Miles Thompson">
+<meta property="og:description" content="Slides from Miles Thompson's talks on local and sovereign AI, and how to join Local AI Aotearoa.">
 <meta property="og:url" content="https://goodbright.nz/localai/">
 <meta property="og:image" content="https://goodbright.nz/assets/img/goodbright_logo_sq.png">
 <meta name="twitter:card" content="summary">
@@ -86,117 +88,53 @@ signup_comments_field: entry.930254724
   .btn-secondary { background: var(--accent-2); color: var(--accent-ink); }
   .btn-outline { background: transparent; color: var(--text); border: 2px solid var(--accent); margin-top: 10px; }
   .btn:active { transform: translateY(1px); filter: brightness(0.95); }
-  .btn:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+  .btn:focus-visible, a:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
   .note { font-size: 0.85rem; color: var(--muted); margin: 8px 0 0; text-align: center; }
 
-  label.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  input[type=email], input[type=text] {
-    display: block; width: 100%; min-height: 54px; margin: 0 0 10px; padding: 12px 14px;
-    border: 1px solid var(--line); border-radius: 12px;
-    background: #10161d; color: var(--text); font: inherit; font-size: 1.05rem; /* >=16px stops iOS zoom */
-  }
-  input::placeholder { color: #75808d; }
-  .done { display: none; margin: 0; padding: 14px; border-radius: 12px; background: #1f3a33; color: #d9f5ec; font-weight: 600; text-align: center; }
-  .signup.is-done form { display: none; }
-  .signup.is-done .done { display: block; }
 
-  .contact { border-top: 1px solid var(--line); padding-top: 18px; margin-top: 28px; font-size: 0.95rem; color: var(--muted); }
-  .contact p { margin: 0 0 10px; }
-  .vcard {
-    margin-top: 14px; padding: 20px 20px 16px;
-    background: #f4f1ea; color: #1a222c;
-    border-left: 4px solid var(--accent); border-radius: 12px;
-  }
-  .vcard .name { font-size: 1.3rem; font-weight: 700; letter-spacing: -0.01em; color: #1a222c; margin: 0; }
-  .vcard .role { color: #5a6573; margin: 2px 0 12px; }
-  .vcard ul { list-style: none; padding: 0; margin: 0; border-top: 1px solid #ddd6c8; }
-  .vcard li { border-bottom: 1px solid #ddd6c8; }
-  .vcard li:last-child { border-bottom: 0; }
-  .vcard a { display: block; padding: 10px 0; color: #1a222c; text-decoration: none; font-size: 1.02rem; }
-  .vcard a.site { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  .talk + .talk, .card-next { margin-top: 12px; }
+  .talk .when { margin: 0 0 6px; font-size: 1.05rem; font-weight: 700; letter-spacing: 0.01em; color: var(--accent); }
+  .talk.is-older .when { color: var(--accent-2); }
+  .talk .meta { color: var(--muted); font-size: 0.9rem; margin: -4px 0 14px; }
+  .talk .btn-outline { margin-top: 10px; }
+  .talk.is-older .btn-primary { background: transparent; color: var(--text); border: 2px solid var(--line); }
+  .talk.is-older .btn-outline { border-color: var(--line); }
   .ph { color: var(--accent); }
 </style>
 </head>
 <body>
 <main>
-  <h1>Thanks for coming to the talk</h1>
-  <p class="sub"><em>Local Models, Sovereign AI &amp; Agentic Governance · AI Engineering Meetup, Wellington</em></p>
-  <p class="date"><span{% if page.talk_date contains "[" %} class="ph"{% endif %}>{{ page.talk_date }}</span></p>
+  <h1>Thanks for coming</h1>
+  <p class="sub">Slides from my talks on local and sovereign AI, and where to keep the conversation going.</p>
+  <p class="date">Miles Thompson</p>
 
   <section aria-labelledby="slides-h">
-    <h2 id="slides-h">The slides</h2>
-    <a class="btn btn-primary" href="{{ page.slides_url }}">Download the slides (PDF)</a>
-    <a class="btn btn-outline" href="{{ page.talk_url }}">View the interactive version →</a>
-    {% unless page.slides_ready %}<p class="note">Slides going up shortly. Check back later today.</p>{% endunless %}
+    <h2 id="slides-h">The talks</h2>
+    {% for talk in page.talks %}
+    <div class="card talk{% unless forloop.first %} is-older{% endunless %}">
+      <p class="when">{{ talk.date }}</p>
+      <h3>{{ talk.title }}</h3>
+      <p class="meta">{{ talk.where }}</p>
+      <a class="btn btn-primary" href="{{ talk.pdf }}">Download the slides (PDF)</a>
+      <a class="btn btn-outline" href="{{ talk.web }}">View the interactive version →</a>
+    </div>
+    {% endfor %}
   </section>
 
-  <section aria-labelledby="local-h">
-    <h2 id="local-h">Local AI for Wellington</h2>
-    <div class="card signup" id="signup">
-      <h3>Interested in local AI for Wellington?</h3>
-      <p>A group of us are working out what it would take to host AI models in a data centre here in Wellington, run for and governed by the people who use them. If you'd like to be part of it, whether you run infrastructure, build software, or would use it, I'm setting up a mailing list to discuss.</p>
-      <form id="signup-form" method="POST"
-            action="{% if page.signup_action != '' %}{{ page.signup_action }}{% else %}mailto:utunga@gmail.com?subject=Local%20AI%20for%20Wellington%20-%20count%20me%20in{% endif %}"
-            {% if page.signup_action == '' %}enctype="text/plain"{% endif %}
-            data-configured="{% if page.signup_action != '' %}yes{% else %}no{% endif %}">
-        <label class="vh" for="name">Your name</label>
-        <input id="name" type="text" name="{{ page.signup_name_field | default: 'name' }}"
-               placeholder="Your name" autocomplete="name" required>
-        <label class="vh" for="email">Your email address</label>
-        <input id="email" type="email" name="{{ page.signup_email_field | default: 'email' }}"
-               placeholder="you@example.com" autocomplete="email" inputmode="email" required>
-        <label class="vh" for="comments">Affiliation or comments (optional)</label>
-        <input id="comments" type="text" name="{{ page.signup_comments_field | default: 'comments' }}"
-               placeholder="Affiliation or comments (optional)" autocomplete="organization">
-        <button class="btn btn-secondary" type="submit">I'm interested!</button>
-      </form>
-      <p class="done" role="status">Thanks, you're on the list. I'll be in touch.</p>
+  <section aria-labelledby="discord-h">
+    <h2 id="discord-h">Local AI Aotearoa</h2>
+    <div class="card">
+      <h3>Find out more and get involved</h3>
+      <p>Subscribe for updates, join a monthly café meetup, put forward a project, or help steward a working group.</p>
+      <a class="btn btn-primary" href="{{ page.community_url }}">Visit local-ai.community →</a>
+    </div>
+    <div class="card card-next">
+      <h3>Join us on Discord</h3>
+      <p>Local AI Aotearoa is on Discord. Come and ask questions, share what you're running, and find out how we're organising.</p>
+      <a class="btn btn-secondary" href="{{ page.discord_url }}" rel="noopener">Join Local AI Aotearoa on Discord</a>
+      <p class="note">{{ page.discord_url | remove: "https://" }}</p>
     </div>
   </section>
-
-  <footer class="contact" aria-labelledby="contact-h">
-    <h2 id="contact-h">Get in touch</h2>
-    <p>If you want to get in touch with me, I am ..</p>
-    <div class="vcard">
-      <p class="name">Miles Thompson</p>
-      <p class="role">AI Researcher / Engineer</p>
-      <ul>
-        <li><a href="mailto:utunga@gmail.com">utunga@gmail.com</a></li>
-        <li><a href="tel:+6421539843">021 539 843</a></li>
-        <li><a class="site" href="https://goodbright.nz/#resume">goodbright.nz</a></li>
-      </ul>
-    </div>
-  </footer>
 </main>
-<script>
-  // Google Forms accepts a cross-origin POST but doesn't let us read the reply,
-  // so send it "no-cors", then show the thank-you in place. Without JS the form
-  // still posts normally and lands on Google's own confirmation page.
-  (function () {
-    var form = document.getElementById('signup-form');
-    if (!form) return;
-    // Not wired to a Google Form yet: open an email to Miles with their address in it.
-    if (form.getAttribute('data-configured') !== 'yes') {
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        var v = function (id) { return document.getElementById(id).value; };
-        location.href = 'mailto:utunga@gmail.com'
-          + '?subject=' + encodeURIComponent('Local AI for Wellington: count me in')
-          + '&body=' + encodeURIComponent('Please add me to the mailing list.\n\nName: ' + v('name')
-            + '\nEmail: ' + v('email') + '\nAffiliation / comments: ' + v('comments'));
-      });
-      return;
-    }
-    if (!window.fetch) return;
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var btn = form.querySelector('button');
-      btn.disabled = true; btn.textContent = 'Adding you…';
-      fetch(form.action, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(new FormData(form)) })
-        .then(function () { document.getElementById('signup').classList.add('is-done'); })
-        .catch(function () { form.submit(); });
-    });
-  })();
-</script>
 </body>
 </html>
